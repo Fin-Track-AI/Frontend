@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 class ApiConfig {
-  /// Primary Production Cloud Run Backend URL
-  static const String primaryBaseUrl = 'https://fintrack-backend-api-335711726164.asia-south1.run.app/api/v1';
+  /// Primary Production Render Backend URL (previously Cloud Run)
+  static const String primaryBaseUrl = 'https://backend-0f5d.onrender.com/api/v1';
 
   /// Localhost Fallback URL
   static const String localFallbackUrl = 'http://localhost:5001/api/v1';
