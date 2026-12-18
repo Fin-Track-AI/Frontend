@@ -59,19 +59,19 @@ class ApiConfig {
       }
     } catch (_) {}
 
-    // Fallback to Cloud Run
+    // Fallback to Render primary backend (do not revert to dead localhost if Render is warming up)
     try {
       final res = await http
           .get(Uri.parse('$primaryBaseUrl/health'))
-          .timeout(const Duration(seconds: 4));
+          .timeout(const Duration(seconds: 15));
       if (res.statusCode == 200) {
         _activeBaseUrl = primaryBaseUrl;
         return _activeBaseUrl;
       }
     } catch (e) {
-      debugPrint('[ApiConfig] Cloud Run primary backend unreachable in debug: $e. Falling back to localhost.');
-      _activeBaseUrl = localFallbackUrl;
+      debugPrint('[ApiConfig] Primary backend health check warning in debug: $e. Keeping primary URL.');
     }
+    _activeBaseUrl = primaryBaseUrl;
     return _activeBaseUrl;
   }
 

@@ -3,13 +3,6 @@ allprojects {
         google()
         mavenCentral()
     }
-    tasks.configureEach {
-        if (name.contains("checkReleaseAarMetadata", ignoreCase = true) ||
-            name.contains("checkDebugAarMetadata", ignoreCase = true) ||
-            name.contains("checkAarMetadata", ignoreCase = true)) {
-            enabled = false
-        }
-    }
 }
 
 val newBuildDir: Directory =
@@ -34,11 +27,6 @@ subprojects {
                 val method = android.javaClass.getMethod("compileSdkVersion", String::class.java)
                 method.invoke(android, "android-36")
             } catch (_: Throwable) {}
-        }
-    }
-    tasks.configureEach {
-        if (name.contains("checkAarMetadata", ignoreCase = true)) {
-            enabled = false
         }
     }
 }

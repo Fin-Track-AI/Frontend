@@ -471,8 +471,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
               // Switch to Login
               Center(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     const Text(
                       'Already have an account?',
